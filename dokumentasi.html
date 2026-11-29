@@ -1,0 +1,31 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Cerita Seru Laboratorium | SMPN 51 Surabaya</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"><script src="auth-guard.js"></script></head><body>
+<header class="topbar"><a class="brand" href="index.html"><img class="brand-icon brand-logo" src="logo-smp51-transparan.svg" alt="Logo SMP Negeri 51 Surabaya"><span class="brand-copy"><strong>LABORATORIUM IPA<br>SMPN 51 SURABAYA</strong><small>Belajar · Bereksperimen · Berprestasi</small></span></a><button class="mobile-toggle" type="button" aria-label="Buka menu" aria-expanded="false">☰</button><nav class="nav"><a href="index.html"><span class="nav-emoji" aria-hidden="true">🏠</span>&nbsp;Beranda</a><a href="profil-lab.html"><span class="nav-emoji" aria-hidden="true">🔬</span>&nbsp;Profil Lab</a><a href="inventaris.html"><span class="nav-emoji" aria-hidden="true">🧪</span>&nbsp;Inventaris</a><a href="dashboard.html"><span class="nav-emoji" aria-hidden="true">📊</span>&nbsp;Dashboard</a><div class="nav-dropdown"><button class="nav-dropdown-toggle" type="button" aria-expanded="false"><span class="nav-emoji" aria-hidden="true">📋</span>&nbsp;Peminjaman <span aria-hidden="true">⌄</span></button><div class="dropdown-menu"><a href="peminjaman-smartboard.html">Peminjaman Smartboard</a><a href="peminjaman-alat.html">Peminjaman Alat</a><a href="pengembalian-alat.html">Pengembalian Alat</a></div></div><a href="riwayat.html"><span class="nav-emoji" aria-hidden="true">🕘</span>&nbsp;Riwayat</a><a href="kontak.html"><span class="nav-emoji" aria-hidden="true">✉️</span>&nbsp;Kontak</a> <a class="auth-link" href="login.html">Login</a></nav></header><main class="page-main">
+  <section class="section documentation-page">
+    <header class="documentation-heading"><p class="eyebrow"><span aria-hidden="true">🧪</span> CERITA SERU LAB IPA</p><h1 class="page-title"><span class="documentation-heading-emoji" aria-hidden="true">📸</span> Momen Seru di Lab SMPN 51 Surabaya, Yuk Dibagikan! <span class="documentation-heading-emoji" aria-hidden="true">✨</span></h1><p class="section-intro">Punya foto praktikum, eksperimen, atau kegiatan seru di laboratorium? Bagikan di sini dan jadikan ceritamu inspirasi untuk warga sekolah!</p><p class="documentation-contributor-note" id="documentation-contributor-note">Punya foto kegiatan lab? Sampaikan kepada guru atau laboran agar bisa ikut menghiasi galeri.</p></header>
+    <section class="documentation-admin dashboard-panel" id="documentation-admin" hidden aria-labelledby="documentation-form-title">
+      <h2 id="documentation-form-title"><span aria-hidden="true">🌟</span> Punya Cerita Seru? Bagikan di Sini!</h2>
+      <form id="documentation-form">
+        <div class="form-grid">
+          <label>Nama kegiatan<input name="judul" required maxlength="100" placeholder="Contoh: Serunya praktikum pengamatan sel"></label>
+          <label>Tanggal kegiatan<input name="tanggal" type="date" required></label>
+          <label class="full-width">Ceritakan keseruannya<textarea name="keterangan" rows="3" maxlength="500" placeholder="Apa yang kalian lakukan? Ada temuan menarik?"></textarea></label>
+          <div class="full-width documentation-photo-field"><span class="documentation-photo-label"><span aria-hidden="true">📷</span> Tambahkan foto (boleh lebih dari satu)</span><div id="documentation-photo-inputs"><div class="documentation-photo-input-row"><input name="foto" type="file" accept="image/*" aria-label="Pilih foto dokumentasi"></div></div><button class="add-photo-button" id="add-documentation-photo" type="button" aria-label="Tambah foto">+</button><small>Pilih foto yang paling seru. Maksimal 8 MB untuk setiap foto.</small></div>
+        </div>
+        <button class="btn" type="submit">✨ Bagikan Dokumentasi →</button>
+        <p class="documentation-feedback" id="documentation-feedback" role="status" hidden></p>
+      </form>
+    </section>
+    <section class="documentation-library dashboard-panel" aria-labelledby="documentation-list-title">
+      <div class="documentation-list-heading"><div><p class="eyebrow"><span aria-hidden="true">🖼️</span> GALERI WARGA LAB</p><h2 id="documentation-list-title"><span aria-hidden="true">🎉</span> Momen yang Sudah Dibagikan</h2></div><div class="documentation-list-controls"><label for="documentation-order">Urutkan foto<select id="documentation-order"><option value="asc" selected>Terlama ke terbaru</option><option value="desc">Terbaru ke terlama</option></select></label><span class="record-count" id="documentation-count">0 dokumentasi</span></div></div>
+      <div class="documentation-grid" id="documentation-list" aria-live="polite"><p class="records-empty">Memuat dokumentasi...</p></div>
+    </section>
+  </section>
+</main>
+  <dialog class="documentation-lightbox" id="documentation-lightbox" aria-label="Foto dokumentasi layar penuh">
+    <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Tutup foto">×</button>
+    <button class="lightbox-nav lightbox-prev" id="lightbox-prev" type="button" aria-label="Foto sebelumnya" hidden>‹</button>
+    <img id="lightbox-image" alt="Foto dokumentasi laboratorium">
+    <button class="lightbox-nav lightbox-next" id="lightbox-next" type="button" aria-label="Foto berikutnya" hidden>›</button>
+    <p id="lightbox-caption"></p>
+  </dialog>
+<script src="nav.js"></script><script src="auth-nav.js"></script><script src="dokumentasi.js"></script></body></html>
