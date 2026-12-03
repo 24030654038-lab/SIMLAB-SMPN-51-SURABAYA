@@ -43,19 +43,19 @@ document.addEventListener('DOMContentLoaded', async () => {
   let db;
   try {
     db = await openAuthDb();
-    await ensureAccount(db, 'guru1', 'Guru 1', 'admin', '1234');
+    await ensureAccount(db, 'guru', 'Guru', 'admin', '1234');
     await accountDelete(db, 'murid1');
   } catch { feedback('Database akun tidak tersedia. Buka situs melalui browser modern.', true); return; }
   form.addEventListener('submit', async event => {
     event.preventDefault();
     const data = new FormData(form);
     const username = data.get('identifier').trim().toLocaleLowerCase('id');
-    if (username !== 'guru1') { feedback('Akun murid tidak diperlukan. Hanya akun guru1 yang dapat masuk sebagai admin.', true); return; }
+    if (username !== 'guru') { feedback('Akun murid tidak diperlukan. Hanya akun guru1 yang dapat masuk sebagai admin.', true); return; }
     const account = await accountGet(db, username);
     if (!account) { feedback('Akun tidak ditemukan.', true); return; }
     const savedHash = account.hash || account.passwordHash;
     if (!savedHash || !sameHash(await passwordHash(data.get('password'), account.salt), savedHash)) { feedback('Kata sandi tidak sesuai.', true); return; }
-    const role = username === 'guru1' ? 'admin' : (account.role || 'murid');
+    const role = username === 'guru' ? 'admin' : (account.role || 'murid');
     sessionStorage.setItem(SESSION_KEY, JSON.stringify({ email: account.email, nama: account.nama, role }));
     window.location.assign(role === 'admin' ? 'dashboard.html' : 'index.html');
   });
