@@ -50,7 +50,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     event.preventDefault();
     const data = new FormData(form);
     const username = data.get('identifier').trim().toLocaleLowerCase('id');
-    if (username !== 'guru') { feedback('Akun murid tidak diperlukan. Hanya akun guru1 yang dapat masuk sebagai admin.', true); return; }
+    if (username !== 'guru') { feedback('Akun murid tidak diperlukan. Hanya akun guru yang dapat masuk sebagai admin.', true); return; }
     const account = await accountGet(db, username);
     if (!account) { feedback('Akun tidak ditemukan.', true); return; }
     const savedHash = account.hash || account.passwordHash;
